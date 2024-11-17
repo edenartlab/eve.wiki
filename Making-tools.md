@@ -117,5 +117,16 @@ The `comfyui` field also has two lesser used sub-fields which are occasionally u
 
 This inserts the value to node 406 as usual, but will also inject it to `workflow[107]["inputs"]["control_net_name"]` with a different value corresponding to the `map`. For example, if the arg inserted to node 406 is `CannyEdgePreprocessor`, then `control_v11p_sd15_canny.pth` is inserted to node 107.
 
+# Replicate Tools
 
+Replicate Tools are those which are deployed on [Replicate](https://replicate.com/) as [cogs](https://github.com/replicate/cog). 
 
+To add a Replicate endpoint as a tool to Eve, make a tool with `handler: replicate` as the handler field, and add the following additional fields.
+
+* **`replicate_model`** : Reference to Replicate model, e.g. (`edenartlab/sdxl-lora-trainer`). **[required]**
+* **`version`** : Optional hash of the model to use. If not provided, will use a [deployment](https://replicate.com/deployments) or `latest`.
+* **`output_handler`** : Post-processing handler to coerce Replicate outputs into tool result output. `normal` (where the output is a single media url or array of them) is fine for most cases. `eden` output handler is used for Eden's older structs (including `files` and `thumbnail` arrays), and `trainer` is used specifically for sdxl-lora-trainer. If the output is different from this, another output handler can be easily added.
+
+# GCP Tools
+
+GCP tools are those deployed on [Google Cloud](https://console.cloud.google.com/) and are currently just used for Flux Lora Trainer.
