@@ -66,6 +66,10 @@ parameters:
 
 # ComfyUI tools
 
+`
+*** For info on actually building ComfyUI workflows as tools, [see here](https://github.com/edenartlab/eve/wiki/Building-ComfyUI-Tools).
+`
+
 ComfyUI tools are those that run a single ComfyUI workflow. They are defined with `handler: comfyui` in the config and have several additional requirements:
 
 * They are bundled inside of workspaces in the [workflows](https://github.com/edenartlab/workflows) repo. Each workspace has a `snapshot.json` exported from ComfyUI and a `downloads.json` with pre-defined downloads needed to run the workspace.
