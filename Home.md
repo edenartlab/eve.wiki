@@ -20,6 +20,6 @@ Test a tool on stage (using `test.json`)
 
     eve test flux_dev
 
-Chat with Eve
+Chat with Eve (not working yet)
 
     eve chat
