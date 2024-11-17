@@ -6,8 +6,6 @@ Tools are defined by three things.
 
 An example of a tool is found under [/eve/tools/example_tool](https://github.com/edenartlab/eve/tree/main/eve/tools/example_tool).
 
-# Pre-defined handlers
-
 ComfyUI and Replicate handlers are provided. Tools which use either of these do not need their own `handler.py`.
 
 
@@ -34,8 +32,6 @@ The last top-level field `parameters` is a dictionary that defines all parameter
 
 Parameters have the following sub-fields.
 
-### **Parameter Fields**
-
 * **`type`** : The data type of the parameter. Choices are [`str`, `int`, `float`, `bool`, `array`, `object`, `image`, `video`, `audio`, or `lora`]. **[required]**
 * **`label`** : A human-readable label for the parameter, for display. **[required]**
 * **`description`** : A short description of the parameter's purpose or usage, presentable to users. **[required]**
@@ -49,7 +45,7 @@ Parameters have the following sub-fields.
 * **`maximum`** : Maximum allowable value for numeric parameters (`int` or `float`).
 * **`step`** : Minimum increment between `minimum` and `maximum`.
 
-## Preset tools
+# Preset tools
 
 A tool may be defined as a preset of another tool. A preset generally narrows the api interfaces and uses its parent tool's handler code. An example of a preset is [Style Transfer](https://github.com/edenartlab/eve/tree/main/eve/tools/style_transfer).
 
@@ -68,7 +64,7 @@ parameters:
 ```
 
 
-## ComfyUI tools
+# ComfyUI tools
 
 ComfyUI tools are those that run a single ComfyUI workflow. They are defined with `handler: comfyui` in the config and have several additional requirements:
 
@@ -123,4 +119,3 @@ This inserts the value to node 406 as usual, but will also inject it to `workflo
 
 
 
-## Comfy
