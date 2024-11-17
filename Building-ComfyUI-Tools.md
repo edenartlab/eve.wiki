@@ -1,3 +1,5 @@
+For info on making ComfyUI Tool configs, [see here](https://github.com/edenartlab/eve/wiki/Making-tools#comfyui-tools).
+
 Test a single workspace
 
     WORKSPACE=name_of_workspace modal run comfyui.py
@@ -10,7 +12,8 @@ Deploy a single workspace to stage.
 
     WORKSPACE=name_of_workspace modal deploy comfyui.py
 
-### Additional FLAGS:
+## Additional FLAGS:
+
 If you want to run all the test*.json tests, use `TEST_ALL=1`
     WORKSPACE=img_tools WORKFLOWS=upscaler TEST_ALL=1 modal run comfyui.py
 
