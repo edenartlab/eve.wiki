@@ -1,6 +1,23 @@
 > ⚠️ **Note:** This doesn't work without Eden secrets yet. A localhost-ready version of Eve is expected in the future.
 
-Install with `pip install --upgrade git+https://github.com/edenartlab/eve` and make an env file `~/.eve` with secrets.
+# Prerequisites
+
+Install [Rye](https://github.com/astral-sh/rye) for Python & package management
+Install [homebrew](/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)")
+Install the following homebrew packages:
+
+```
+brew install libmagic
+brew install ffmpeg
+```
+
+```
+git clone https://github.com/edenartlab/eve.git
+rye sync
+```
+
+Copy `.env.example` and fill in with appropriate secret values
+
 
 # Quick Start
 
