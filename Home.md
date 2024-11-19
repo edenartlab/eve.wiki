@@ -13,6 +13,8 @@ brew install libmagic
 brew install ffmpeg
 ```
 
+Then:
+
 ```
 git clone https://github.com/edenartlab/eve.git
 rye sync
