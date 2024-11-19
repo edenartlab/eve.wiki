@@ -46,7 +46,7 @@ Upload tool config to stage (to target prod, add `--db prod`:
 
 Test a tool on stage (using `test.json`)
 
-    rye run eve test flux_dev
+    rye run eve test flux_schnell
 
 Chat with Eve (not working yet)
 
