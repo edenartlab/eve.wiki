@@ -18,6 +18,7 @@ Make sure you have both `eve` and `workflows` in the same parent directory
 ```
 git clone https://github.com/edenartlab/eve.git
 git clone https://github.com/edenartlab/workflows.git
+```
 
 Install packages:
 
@@ -33,20 +34,20 @@ Copy `.env.example` and fill in with appropriate secret values
 
 To get help with eve, run:
 
-    eve help
+    rye run eve help
 
 Create with tools
 
-    eve create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"`
+    rye run eve create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"`
 
 Upload tool config to stage (to target prod, add `--db prod`:
 
-    eve update txt2img img2vid vid2vid_sdxl
+    rye run eve update txt2img img2vid vid2vid_sdxl
 
 Test a tool on stage (using `test.json`)
 
-    eve test flux_dev
+    rye run eve test flux_dev
 
 Chat with Eve (not working yet)
 
-    eve chat
+    rye run eve chat
