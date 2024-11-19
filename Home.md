@@ -34,7 +34,7 @@ Copy `.env.example` and fill in with appropriate secret values
 
 To get help with eve, run:
 
-    rye run eve help
+    rye run eve --help
 
 Create with tools
 
