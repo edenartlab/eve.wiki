@@ -13,10 +13,16 @@ brew install libmagic
 brew install ffmpeg
 ```
 
-Then:
+Make sure you have both `eve` and `workflows` in the same parent directory
 
 ```
 git clone https://github.com/edenartlab/eve.git
+git clone https://github.com/edenartlab/workflows.git
+
+Install packages:
+
+```
+cd eve
 rye sync
 ```
 
