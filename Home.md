@@ -3,7 +3,7 @@
 # Prerequisites
 
 Install [Rye](https://github.com/astral-sh/rye) for Python & package management
-Install [homebrew](/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)")
+Install [homebrew](https://brew.sh/)
 Install the following homebrew packages:
 
 ```
