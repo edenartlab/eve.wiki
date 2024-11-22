@@ -53,3 +53,22 @@ Test a tool on stage (using `test.json`)
 Chat with Eve (not working yet)
 
     rye run eve chat
+
+# Running Clients
+
+Eve comes with a number of lightweight clients that allow you to interact with an eve agent on different social platforms.
+
+Example for Discord (Assumes you have a .env file in the eve/clients/discord folder based on the example env)
+
+Running locally:
+
+```
+rye sync --features "discord"
+rye run python eve/clients/discord/client.py --env=./eve/clients/discord/.env
+```
+
+Running with docker
+```
+docker build -f eve/clients/discord/Dockerfile --build-arg ENV_FILE=eve/clients/discord/.env -t eve-discord .
+docker run --name eve-discord eve-discord
+```
