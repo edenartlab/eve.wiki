@@ -72,3 +72,23 @@ Running with docker
 docker build -f eve/clients/discord/Dockerfile --build-arg ENV_FILE=eve/clients/discord/.env -t eve-discord .
 docker run --name eve-discord eve-discord
 ```
+
+# Running Agents
+
+To run an agent from a yaml file, use the `eve start` command. 1st arg is a relative path to a yaml file containing an eve agent spec, with --env being optional arg (defaults to .env)
+
+This will launch clients based on what you've specified in the `clients` section of your yaml, ie
+
+```
+clients:
+  discord:
+    enabled: true
+  local:
+    enabled: true
+```
+
+To start the agent, run this command:
+
+```
+rye run eve start eve/agents/new.yaml --env=./eve/clients/discord/.env
+```
