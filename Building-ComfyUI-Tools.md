@@ -12,6 +12,10 @@ Deploy a single workspace to stage.
 
     WORKSPACE=name_of_workspace modal deploy comfyui.py
 
+Deploy a single workspace to prod.
+
+    DB=PROD WORKSPACE=name_of_workspace modal deploy comfyui.py
+
 ## Additional FLAGS:
 
 If you want to run all the test*.json tests, use `TEST_ALL=1`
