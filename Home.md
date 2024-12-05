@@ -92,3 +92,13 @@ To start the agent, run this command:
 ```
 rye run eve start eve/agents/new.yaml --env=./eve/clients/discord/.env
 ```
+
+# Deploying Agents to Modal
+
+```
+# Create the environment and secrets
+rye run python scripts/create_modal_env.py eve .env ./eve/clients/.env.eve
+
+# Deploy a particular client
+rye run modal deploy ./eve/clients/discord/modal_client.py -e eve
+```
