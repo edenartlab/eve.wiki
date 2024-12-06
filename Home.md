@@ -106,7 +106,7 @@ key: eve
 
 deployments:
   - discord
-...
+```
 
 Run
 
