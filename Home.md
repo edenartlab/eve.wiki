@@ -95,10 +95,26 @@ rye run eve start eve/agents/new.yaml --env=./eve/clients/discord/.env
 
 # Deploying Agents to Modal
 
-```
-# Create the environment and secrets
-rye run python scripts/create_modal_env.py eve .env ./eve/clients/.env.eve
+Create a .env.{key} file in `eve/agents` with your client secrets
+Add `key` and `deployments` properties to your agent's yaml file. Key is the mongo agent.key property. Ex:
 
-# Deploy a particular client
-rye run modal deploy ./eve/clients/discord/modal_client.py -e eve
+```
+name: Eve
+key: eve
+
+...
+
+deployments:
+  - discord
+...
+
+Run
+
+```
+rye run python scripts/deploy_agent.py
+```
+
+Or to deploy individual agents:
+```
+rye run python scripts/deploy_agent.py --agents=agent1,agent2
 ```
