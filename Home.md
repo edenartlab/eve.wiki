@@ -54,6 +54,16 @@ Chat with Eve (not working yet)
 
     rye run eve chat
 
+# Agent folder structure
+
+An agent in the agents folder should have the following structure:
+`api.yaml` to define its spec
+`test.json` to define a test
+`.env to define its secrets
+
+<img width="122" alt="image" src="https://github.com/user-attachments/assets/3b57f591-229a-4f1b-9e85-8441afd27c2d">
+
+
 # Running Agents
 
 To run an agent from a yaml file, use the `eve start` command. 1st arg is a relative path to a yaml file containing an eve agent spec, with --env being optional arg (defaults to .env)
@@ -76,7 +86,8 @@ rye run eve start [AGENT_NAME]
 
 # Deploying Agents to Modal
 
-Create a .env.{key} file in the agent folder with your client secrets
+Create a .env file in your agent's folder with your client secrets. Follow `.env.example` in `eve/agents`
+
 Add `key` and `deployments` properties to your agent's yaml file. Key is the mongo agent.key property. Ex:
 
 ```
