@@ -54,25 +54,6 @@ Chat with Eve (not working yet)
 
     rye run eve chat
 
-# Running Clients
-
-Eve comes with a number of lightweight clients that allow you to interact with an eve agent on different social platforms.
-
-Example for Discord (Assumes you have a .env file in the eve/clients/discord folder based on the example env)
-
-Running locally:
-
-```
-rye sync --features "discord"
-rye run python eve/clients/discord/client.py --env=./eve/clients/discord/.env
-```
-
-Running with docker
-```
-docker build -f eve/clients/discord/Dockerfile --build-arg ENV_FILE=eve/clients/discord/.env -t eve-discord .
-docker run --name eve-discord eve-discord
-```
-
 # Running Agents
 
 To run an agent from a yaml file, use the `eve start` command. 1st arg is a relative path to a yaml file containing an eve agent spec, with --env being optional arg (defaults to .env)
@@ -90,12 +71,12 @@ clients:
 To start the agent, run this command:
 
 ```
-rye run eve start eve/agents/new.yaml --env=./eve/clients/discord/.env
+rye run eve start [AGENT_NAME]
 ```
 
 # Deploying Agents to Modal
 
-Create a .env.{key} file in `eve/agents` with your client secrets
+Create a .env.{key} file in the agent folder with your client secrets
 Add `key` and `deployments` properties to your agent's yaml file. Key is the mongo agent.key property. Ex:
 
 ```
