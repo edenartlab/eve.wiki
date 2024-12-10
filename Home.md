@@ -57,9 +57,10 @@ Chat with Eve (not working yet)
 # Agent folder structure
 
 An agent in the agents folder should have the following structure:
-`api.yaml` to define its spec
-`test.json` to define a test
-`.env to define its secrets
+
+- `api.yaml` to define its spec
+- `test.json` to define a test
+- `.env to define its secrets
 
 <img width="122" alt="image" src="https://github.com/user-attachments/assets/3b57f591-229a-4f1b-9e85-8441afd27c2d">
 
