@@ -8,7 +8,7 @@ If you just want to test only a subset of workflows in a workspace, use:
 
     WORKSPACE=name_of_workspace WORKFLOWS=workflow1,workflow2 modal run comfyui.py
 
-Deploy a single workspace to stage.
+Deploy a single workspace to stage (default `DB=STAGE`).
 
     WORKSPACE=name_of_workspace modal deploy comfyui.py
 
