@@ -18,7 +18,6 @@ Set up the workflows repo:
 ```
 git clone https://github.com/edenartlab/workflows.git
 cd workflows
-git checkout reformat
 ```
 
 Clone Eve (in the same parent directory as workflows) and install packages:
@@ -40,7 +39,7 @@ To get help with eve, run:
 
 Create with tools
 
-    rye run eve create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"`
+    `rye run eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"`
 
 Upload tool config to stage (to target prod, add `--db prod`:
 
