@@ -39,7 +39,7 @@ To get help with eve, run:
 
 Create with tools
 
-    `rye run eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"`
+    rye run eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"
 
 Upload tool config to stage (to target prod, add `--db prod`:
 
