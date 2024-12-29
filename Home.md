@@ -33,25 +33,27 @@ Copy `.env.example` and fill in with appropriate secret values
 
 # Quick Start
 
+> **_Note:_**  All commands should be prefixed by `rye run` when using rye build.
+
 To get help with eve, run:
 
-    rye run eve --help
+    eve --help
 
 Create with tools
 
-    rye run eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"
+    eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"
 
 Upload tool config to stage (to target prod, add `--db prod`:
 
-    rye run eve update txt2img img2vid vid2vid_sdxl
+    eve tool update txt2img img2vid vid2vid_sdxl
 
-Test a tool on stage (using `test.json`)
+Test a tool on stage (using tool's `test.json`)
 
-    rye run eve test flux_schnell
+    eve tool test flux_schnell
 
-Chat with Eve (not working yet)
+Chat with an agent (e.g. banny). Default is eve.
 
-    rye run eve chat
+    eve chat banny
 
 # Agent folder structure
 
@@ -63,12 +65,15 @@ An agent in the agents folder should have the following structure:
 
 <img width="122" alt="image" src="https://github.com/user-attachments/assets/3b57f591-229a-4f1b-9e85-8441afd27c2d">
 
+# Creating or updating agents
+
+To either add a new agent, or update it, run the following (for e.g. banny)
+
+    eve agent update banny
 
 # Running Agents
 
-To run an agent from a yaml file, use the `eve start` command. 1st arg is a relative path to a yaml file containing an eve agent spec, with --env being optional arg (defaults to .env)
-
-This will launch clients based on what you've specified in the `clients` section of your yaml, ie
+`eve start [AGENT]` will launch clients based on what you've specified in the `clients` section of your yaml, ie
 
 ```
 clients:
@@ -81,8 +86,10 @@ clients:
 To start the agent, run this command:
 
 ```
-rye run eve start [AGENT_NAME]
+eve start [AGENT_NAME]
 ```
+
+Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db PROD`. STAGE and PROD both refer to remote API. To target local running API, run `eve api` 
 
 # Deploying Agents to Modal
 
@@ -103,10 +110,5 @@ deployments:
 Run
 
 ```
-rye run python scripts/deploy_agent.py
-```
-
-Or to deploy individual agents:
-```
-rye run python scripts/deploy_agent.py --agents=agent1,agent2
+eve deploy agent1 agent2
 ```
