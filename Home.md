@@ -41,7 +41,7 @@ To get help with eve, run:
 
 Create with tools
 
-    eve tool create flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9"
+    eve tool run flux_schnell --prompt "universe in a bottle" --aspect_ratio "16:9" --lora "6771cb755516ab6933fc6baa"
 
 Upload tool config to stage (to target prod, add `--db prod`:
 
