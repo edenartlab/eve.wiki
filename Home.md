@@ -89,7 +89,7 @@ To start the agent, run this command:
 eve start [AGENT_NAME]
 ```
 
-Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db PROD`. STAGE and PROD both refer to remote API. To target local running API, run `eve api` 
+Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db PROD`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
 
 # Deploying Agents to Modal
 
