@@ -112,3 +112,9 @@ Run
 ```
 eve deploy agent1 agent2
 ```
+
+To deploy all agents to production:
+
+```
+export DB=PROD && eve deploy --all
+```
