@@ -71,6 +71,8 @@ To either add a new agent, or update it, run the following (for e.g. banny)
 
     eve agent update banny
 
+Include `--db prod` to update it on prod.
+
 # Running Agents
 
 `eve start [AGENT]` will launch clients based on what you've specified in the `clients` section of your yaml, ie
@@ -89,7 +91,7 @@ To start the agent, run this command:
 eve start [AGENT_NAME]
 ```
 
-Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db PROD`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
+Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db prod`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
 
 # Deploying Agents to Modal
 
@@ -110,11 +112,11 @@ deployments:
 Run
 
 ```
-eve deploy agent1 agent2
+eve deploy agent1 agent2 --db prod
 ```
 
 To deploy all agents to production:
 
 ```
-export DB=PROD && eve deploy --all
+eve deploy --all --db prod
 ```
