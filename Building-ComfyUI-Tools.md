@@ -21,6 +21,9 @@ Deploy a single workspace to prod.
 If you want to run all the test*.json tests, use `TEST_ALL=1`
     WORKSPACE=img_tools WORKFLOWS=upscaler TEST_ALL=1 modal run comfyui.py
 
+If you want to run a single, specific .json test, use `SPECIFIC_TEST=my_custom_test.json`
+    WORKSPACE=img_tools WORKFLOWS=upscaler SPECIFIC_TEST=my_custom_test.json modal run comfyui.py
+
 If you want to skip tests, use `SKIP_TESTS=1`
     WORKSPACE=img_tools WORKFLOWS=upscaler SKIP_TESTS=1 modal run comfyui.py
 
