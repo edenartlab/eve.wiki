@@ -59,64 +59,31 @@ Chat with an agent (e.g. banny). Default is eve.
 
 An agent in the agents folder should have the following structure:
 
-- `api.yaml` to define its spec
-- `test.json` to define a test
 - `.env to define its secrets
 
 <img width="122" alt="image" src="https://github.com/user-attachments/assets/3b57f591-229a-4f1b-9e85-8441afd27c2d">
 
-# Creating or updating agents
-
-To either add a new agent, or update it, run the following (for e.g. banny)
-
-    eve agent update banny
-
-Include `--db prod` to update it on prod.
-
 # Running Agents
 
-`eve start [AGENT]` will launch clients based on what you've specified in the `clients` section of your yaml, ie
-
-```
-clients:
-  discord:
-    enabled: true
-  local:
-    enabled: true
-```
+`rye run eve start [AGENT]` will launch clients based on what you've specified in the `clients` section of your yaml, ie
 
 To start the agent, run this command:
 
 ```
-eve start [AGENT_NAME]
+rye run eve start [AGENT_NAME] --platforms=discord,telegram,...
 ```
 
-Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db prod`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
+Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db=PROD`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
 
 # Deploying Agents to Modal
 
 Create a .env file in your agent's folder with your client secrets. Follow `.env.example` in `eve/agents`
 
-Add `key` and `deployments` properties to your agent's yaml file. Key is the mongo agent.key property. Ex:
-
-```
-name: Eve
-key: eve
-
-...
-
-deployments:
-  - discord
-```
-
 Run
 
 ```
-eve deploy agent1 agent2 --db prod
-```
-
-To deploy all agents to production:
+rye run eve secrets agent1 --db=[DB]
 
 ```
-eve deploy --all --db prod
+rye run eve deploy agent1 --db=[DB]
 ```
