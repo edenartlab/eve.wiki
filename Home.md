@@ -70,20 +70,7 @@ An agent in the agents folder should have the following structure:
 To start the agent, run this command:
 
 ```
-rye run eve start [AGENT_NAME] --platforms=discord,telegram,...
+rye run eve start [AGENT_NAME] --platforms=discord,telegram,... --local
 ```
 
 Note that by default, `eve start` targets STAGE. You can target PROD with `eve start --db=PROD`. STAGE and PROD both refer to remote API. To target a local running API, run `eve api` in one terminal to start the api (which will target STAGE db), and run `eve start [AGENT_NAME] --local`.
-
-# Deploying Agents to Modal
-
-Create a .env file in your agent's folder with your client secrets. Follow `.env.example` in `eve/agents`
-
-Run
-
-```
-rye run eve secrets agent1 --db=[DB]
-
-```
-rye run eve deploy agent1 --db=[DB]
-```
