@@ -28,7 +28,7 @@ cd eve
 rye sync
 ```
 
-Copy `.env.example` and fill in with appropriate secret values
+Copy `.env.example`, name it `.env.STAGE`, and fill in with appropriate secret values
 
 
 # Quick Start
