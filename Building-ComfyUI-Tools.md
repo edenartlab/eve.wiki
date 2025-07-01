@@ -10,22 +10,22 @@ If you just want to test only a subset of workflows in a workspace, use:
 
 Deploy a single workspace to stage (default `DB=STAGE`).
 
-    WORKSPACE=name_of_workspace modal deploy comfyui.py
+    WORKSPACE=name_of_workspace TEST_ALL=1 modal deploy comfyui.py
 
 Deploy a single workspace to prod.
 
-    DB=PROD WORKSPACE=name_of_workspace modal deploy comfyui.py
+    DB=PROD WORKSPACE=name_of_workspace TEST_ALL=1 modal deploy comfyui.py
 
 ## Additional FLAGS:
 
-If you want to run all the test*.json tests, use `TEST_ALL=1`
-    WORKSPACE=img_tools WORKFLOWS=upscaler TEST_ALL=1 modal run comfyui.py
+To run all the test*.json tests, use `TEST_ALL=1` (should be used whenever new workflows / models have been added):
+    WORKSPACE=name_of_workspace TEST_ALL=1 modal deploy comfyui.py
 
 If you want to run a single, specific .json test, use `SPECIFIC_TEST=my_custom_test.json`
-    WORKSPACE=img_tools WORKFLOWS=upscaler SPECIFIC_TEST=my_custom_test.json modal run comfyui.py
+    WORKSPACE=name_of_workspace WORKFLOWS=upscaler SPECIFIC_TEST=my_custom_test.json modal run comfyui.py
 
-If you want to skip tests, use `SKIP_TESTS=1`
-    WORKSPACE=img_tools WORKFLOWS=upscaler SKIP_TESTS=1 modal run comfyui.py
+If you want to skip tests, use `SKIP_TESTS=1`, this will skip the tests and instead copy cached downloads from the modal volume
+    WORKSPACE=name_of_workspace SKIP_TESTS=1 modal deploy comfyui.py
 
 If you want to deploy a private workspace, use `PRIVATE=1`
     WORKSPACE=name_of_private_workspace PRIVATE=1 modal deploy comfyui.py
